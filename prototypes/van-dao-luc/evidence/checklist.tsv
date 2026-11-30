@@ -1,0 +1,43 @@
+L1	pass	evidence/play.png	watercolour-anime battle: cultivator right, enemy left, layered region backdrop; law ring under the feet fills with the ultimate; companion half-length portrait in evidence/companion.png
+L2	pass	index.html:486	turn loop: skills, then Tấn công; gauge 100 turns Attack into the ultimate; charge diamonds over enemies; weapons farmed; no Granblue names, art or UI
+L3	pass	evidence/map.png	fixed side-on battle camera (evidence/play.png) and top-down region map with nodes (evidence/map.png)
+F1	pass	evidence/play.png	4 skill slots with cooldowns, Tấn công, Phòng thủ, Đan, Tự đánh, Tốc ×2 on the bar
+F2	pass	index.html:594	charge diamonds fill each turn; at full minus one 'Lượt sau xả đòn!' pops; bosses have mechanics (armor index.html:371, shield, summon, rebirth, evade, healblock, rotate)
+F3	pass	data.js:19	9 realms × 9 layers; addTuvi raises layers, Tâm Ma battle raises the realm, Độ Kiếp ends in Thiên Kiếp → Tiên (index.html:864); the whole journey was not played through here
+F4	pass	data.js:190	each of 9 regions has its own sky and hills palette and landmark (art.js:37), 3 enemy kinds + elite + boss with its own mechanic, a town, a region encounter and a companion
+F5	pass	data.js:31	10 Đạo each with two skills, a passive and its own way (armor break, regen, shield, burn-detonate, defence, multi-hit, haste, slow, execute, true damage)
+F6	pass	data.js:131	10 schools × 9 materials × 4 (three Đạo-bound + Vô Cực) = 36 per school, 5 rarities; match +30%, Vô Cực +12% (index.html:210); +1..+10 upgrades (index.html:836)
+F7	pass	index.html:270	manual pages drop from kills, elites, bosses, encounters and sect; learn on first page, level 1-9 with pages and stones (index.html:837)
+F8	pass	evidence/map.png	nodes per region; Kỳ ngộ node draws a region event first then 8 random encounter templates with choices (index.html:767)
+F9	pass	index.html:664	HP carries between battles; below the wound line a battle is lost: −6% max HP and −8% of the layer's tu vi (index.html:243)
+F10	pass	evidence/town.png	Lò Đan: Hồi Xuân Đan, Tụ Khí Đan, Phá Cảnh Đan from herbs (+stones), success chance and alchemy level (index.html:813)
+F11	pass	evidence/town.png	each region's town sells heal pills and herbs at its own price and buys spare weapons (index.html:1089)
+F12	pass	index.html:194	save to localStorage after every battle and purchase; HP 0 shows 'Thân tử đạo tiêu', wipes the save and restarts (index.html:244); not seen in a run
+F13	pass	evidence/character.png	Thể chất tab: stones raise body level, +6% HP and +5% defence a level, capped by realm (index.html:838)
+F14	pass	evidence/companion.png	9 companions, one per region: talk, gifts, help quest, bind as đạo lữ at 100 (several allowed), each with a buff, song tu for tu vi (index.html:841)
+F15	pass	index.html:854	join one of 3 sects, missions for contribution, exchange pills, pages, closed-door cultivation; rank buffs; sect war node = 3 waves vs the rival sect (index.html:340)
+S1	pass	evidence/play.png	turn-based Granblue-like battle
+S2	pass	index.html:486	kills give tu vi, stones, herbs, weapons and pages; 'Đánh tiếp' (R) repeats a ground
+S3	pass	data.js:31	10 Đạo, chosen and switched in the character panel
+S4	pass	data.js:131	36 weapons per school incl. Vô Cực universal ones
+S5	pass	index.html:837	manual levels 1-9
+S6	pass	index.html:864	Luyện Khí to Độ Kiếp, 9 layers each, Thiên Kiếp to Tiên; not played end to end
+S7	pass	evidence/map.png	region map with encounters, Đạo Bia, portals between unlocked regions
+S8	pass	evidence/town.png	alchemy works at the town's furnace
+S9	pass	evidence/town.png	town shop
+S10	pass	evidence/character.png	body upgrades at their simplest
+S11	pass	evidence/companion.png	companions with affection and đạo lữ buffs at their simplest
+S12	pass	index.html:854	sect join, missions and sect war at their simplest
+M1	pass	evidence/map.png	starts Luyện Khí tầng Nhất at Thanh Vân Sơn Cước holding Vô Cực Mộc Kiếm (side bar)
+M2	pass	evidence/map.png	map shows grounds, Kỳ ngộ, Thanh Khê Trấn and Thanh Vân Tông
+M3	pass	evidence/play.png	first battle is two Yêu Lang; win tally shows tu vi, stones, herbs and any weapon
+M4	pass	index.html:769	the region's first Kỳ ngộ is 'Thiếu nữ bị vây': fight two wolves, get a manual page and Tô Linh Nhi's affection; not seen in a run
+M5	pass	index.html:688	after the 3rd battle the elder offers 3 of the 10 Đạo; the Đạo fills skill slots 1-2 and its colour; not seen in a run
+M6	not_assessed	-	a mark, not a line of the first minute
+C1	pass	index.html:693	Tự đánh plays skills, guards before an announced hit and attacks
+C2	pass	index.html:594	elites charge 4 and warn a turn ahead
+C3	pass	index.html:371	bosses have weak and resist elements and mechanics; boss fights were not played here, so their difficulty is unchecked
+C4	pass	index.html:664	HP persists; a loss costs HP and tu vi; healing only by pills, alchemy or the town
+C5	pass	index.html:244	HP 0 → death screen and a new run; not seen in a run
+C6	pass	index.html:864	Tâm Ma battle to break a realm; Thiên Kiếp is 9 waves (index.html:332); not seen in a run
+C7	not_assessed	-	a mark, not a line of the challenge
