@@ -16,6 +16,11 @@ Change: Tôi muốn sau khi từ luyện khí đạt đến Tiên sau khi vượ
 
 Change: Mỗi lần thua thì sẽ bị giảm máu và mất nhẹ tu vi, Và để hồi máu thì phải luyện đan, hoặc mua từ trấn, Nếu người chơi để hết sạch máu thì phải chơi lại. Từng Vùng cảnh giới đều làm kỹ luôn. Mỗi cảnh giới sẽ có 9 cảnh giới nhỏ.
 
+Change: Liệu có thể học hoạt họa của Granblue Fantasy để sau này áp dụng tạo quái vật, nhân vật và vũ khí, công pháp hay cảnh giới không ? Bạn có thể học hoạt họa bằng Asset bạn tự mò trên web này https://mizagbf.github.io/GBFAL/
+Change: ý là Art Style ấy
+Change: theo ý bạn đi
+Change: Có hãy mở mạng, nhưng tranh tạo ra sẽ rất gần tranh của Cygames cũng không sao vì tạo chơi riêng mà, đổi quy tắc đi, Dùng hình ảnh art style tham chiếu của Granblue Fantash làm đầu vào cũng được.
+
 **Pitch:** Một tu sĩ đơn độc đi từ Luyện Khí qua Độ Kiếp thành Tiên — farm quái theo lượt kiểu Granblue, khám phá thế giới đầy kỳ ngộ, kết đạo lữ, nhập tông môn, và tự ghép Đạo × vũ khí × công pháp × thể chất thành lối build riêng.
 
 **Genre:** turn-based RPG (Granblue-like) + grind farming + world exploration, xianxia
@@ -29,7 +34,7 @@ Change: Mỗi lần thua thì sẽ bị giảm máu và mất nhẹ tu vi, Và �
 **Intent:** payoff builds *(you said)* · staged failure *(you said: hết máu thì chơi lại)*
 
 ## Look and references
-- Look: 2D anime màu nước tươi sáng. Trận đấu: tu sĩ bên phải, quái bên trái, nền tiên cảnh nhiều lớp đổi theo vùng. NPC nữ (hồng nhan, sư tỷ, thánh nữ) có chân dung bán thân vẽ trong khung thoại, mỗi người màu áo, kiểu tóc riêng. Bảng màu: ngọc lam nền, vàng kim phần thưởng và tuyệt kỹ, đỏ son đòn địch, mỗi Đạo một màu hiệu ứng. Điểm nhấn: thanh tuyệt kỹ là vòng pháp trận quay quanh chân nhân vật. Every figure drawn, no emoji, no plain circles.
+- Look: theo design/art/art-bible.md — tranh thủy mặc tiên hiệp nhuộm nắng vàng, nét sepia không đen, vân giấy, nhân vật trận chibi ~2.5 đầu, trang phục lớn lên theo cảnh giới, giao diện giấy da hoa văn ở mọi nơi. Trước đó: 2D anime màu nước tươi sáng. Trận đấu: tu sĩ bên phải, quái bên trái, nền tiên cảnh nhiều lớp đổi theo vùng. NPC nữ (hồng nhan, sư tỷ, thánh nữ) có chân dung bán thân vẽ trong khung thoại, mỗi người màu áo, kiểu tóc riêng. Bảng màu: ngọc lam nền, vàng kim phần thưởng và tuyệt kỹ, đỏ son đòn địch, mỗi Đạo một màu hiệu ứng. Điểm nhấn: thanh tuyệt kỹ là vòng pháp trận quay quanh chân nhân vật. Every figure drawn, no emoji, no plain circles.
 - References: Granblue Fantasy (vòng lượt skill rồi Tấn công, thanh tuyệt kỹ, boss tụ lực rồi xả đòn, farm vũ khí). Video YouTube chỉ ghi nhận link.
 - View: 2D · Camera: trận đấu nhìn ngang cố định; bản đồ vùng nhìn từ trên xuống với các điểm nút *(guessed)*
 
@@ -87,7 +92,7 @@ Quái thường dễ, tự đánh được khi đã qua ải. Tinh anh tụ lự
 -
 
 ## Avoid
-- Granblue Fantasy's name, art, characters and UI; no assets from GBFAL
+- Granblue Fantasy's name, characters and UI in the game (its art may be used as style reference input for image tools — private play only, replace before any release; changed 2026-12-01)
 - Chỉ có vòng lặp cày mà không có phát triển hay khám phá *(you said)*
 
 ## Out of scope

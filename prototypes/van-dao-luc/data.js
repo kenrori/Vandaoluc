@@ -7,13 +7,15 @@
 'use strict';
 
 // Elements: one per Đạo, plus 'none' for neutral weapons and enemies' plain hits.
+// color: swatch (art bible §4) · glow: for effects and text on dark when the swatch is dark · glyph: the
+// Hán character shown with numbers and icons (colourblind backup) · ink: text on parchment.
 const ELEMENTS = {
-  kim: { name: 'Kim', color: '#f2d27a' }, moc: { name: 'Mộc', color: '#6cc26a' },
-  thuy: { name: 'Thủy', color: '#4aa8e8' }, hoa: { name: 'Hỏa', color: '#f0643c' },
-  tho: { name: 'Thổ', color: '#c29455' }, loi: { name: 'Lôi', color: '#b48cff' },
-  phong: { name: 'Phong', color: '#7fe3cf' }, bang: { name: 'Băng', color: '#bfeaff' },
-  sat: { name: 'Sát', color: '#e0304a' }, khong: { name: 'Hư Không', color: '#d6b8ff' },
-  none: { name: 'Vô', color: '#e8e2d0' },
+  kim: { name: 'Kim', color: '#dcdfe4', glyph: '金', ink: '#5a6068' }, moc: { name: 'Mộc', color: '#6cc26a', glyph: '木', ink: '#2f7a32' },
+  thuy: { name: 'Thủy', color: '#4aa8e8', glyph: '水', ink: '#1f6aa8' }, hoa: { name: 'Hỏa', color: '#f0643c', glyph: '火', ink: '#b8401c' },
+  tho: { name: 'Thổ', color: '#c29455', glyph: '土', ink: '#7a5426' }, loi: { name: 'Lôi', color: '#b48cff', glyph: '雷', ink: '#6a3ab8' },
+  phong: { name: 'Phong', color: '#7fe3cf', glyph: '風', ink: '#1a7a6a' }, bang: { name: 'Băng', color: '#bfeaff', glyph: '冰', ink: '#3a7aa0' },
+  sat: { name: 'Sát', color: '#b8203e', glyph: '殺', ink: '#9a1a32' }, khong: { name: 'Hư Không', color: '#4a3f6b', glow: '#d6b8ff', glyph: '空', ink: '#4a3f6b' },
+  none: { name: 'Vô', color: '#e8e2d0', glyph: '', ink: '#6a5a4a' },
 };
 
 const REALMS = ['Luyện Khí', 'Trúc Cơ', 'Kim Đan', 'Nguyên Anh', 'Hóa Thần', 'Luyện Hư', 'Hợp Thể', 'Đại Thừa', 'Độ Kiếp'];

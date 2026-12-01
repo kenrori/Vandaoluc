@@ -14,8 +14,15 @@
   #ui { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; pointer-events: none; color: #2a2030; }
   #ui * { box-sizing: border-box; }
   #ui .live { pointer-events: auto; }
-  .panel { position: absolute; background-color: #f6ecd4; background-image: linear-gradient(#fbf4e2, #efe2c4); border: 2px solid #8a6a3a; border-radius: 10px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.35), inset 0 0 0 4px rgba(255,255,255,0.35); padding: 14px 16px; font-size: 16px; line-height: 1.35; }
+  /* Parchment scroll panels with an ornamental frame, everywhere (art bible §7) */
+  .panel { position: absolute; background-color: #f3e8cc; background-image: radial-gradient(ellipse at 50% 40%, rgba(255,252,240,0.9), rgba(239,226,196,0.0) 70%), linear-gradient(#f7eedb, #ecdcb8);
+    border: 2px solid #7a5a32; border-radius: 8px; outline: 1px solid #c8a868; outline-offset: -7px;
+    box-shadow: 0 10px 30px rgba(30,16,8,0.4), inset 0 0 22px rgba(140,100,50,0.25); padding: 18px 18px 14px; font-size: 16px; line-height: 1.35; color: #3b2a1e; }
+  .panel::before, .panel::after { content: ''; position: absolute; left: -8px; right: -8px; height: 10px; border-radius: 5px;
+    background: linear-gradient(#8a5a2a, #4a2a12); box-shadow: 0 2px 3px rgba(0,0,0,0.3); }
+  .panel::before { top: -6px; } .panel::after { bottom: -6px; }
+  .panel h2 { border-bottom: 1px solid rgba(122,90,50,0.45); padding-bottom: 4px; }
+  .panel h2::before { content: ''; display: inline-block; width: 8px; height: 8px; margin: 0 10px 3px 2px; background: #c8463a; transform: rotate(45deg); }
   .panel h2 { margin: 0 0 6px; font-size: 22px; color: #6a2a1a; letter-spacing: 0.5px; }
   .panel h3 { margin: 8px 0 4px; font-size: 17px; color: #6a2a1a; }
   .muted { color: #6a5a50; font-size: 15px; }
@@ -24,7 +31,10 @@
     border-radius: 6px; cursor: pointer; font: inherit; font-size: 15px; color: #3a2414; }
   .btn:hover { background-image: linear-gradient(#fffdf4, #f2dcae); }
   .btn.dis { cursor: default; background-color: #d8d0c0; background-image: none; color: #5a5048; border-color: #a09080; }
-  .btn.hot { background-color: #f0c860; background-image: linear-gradient(#ffe9a8, #e8b44a); border-color: #9a5a10; font-weight: bold; }
+  /* primary actions are vermilion seals (art bible §3, §7) */
+  .btn.hot { background-color: #c8463a; background-image: linear-gradient(#d4584a, #b23a2e); border-color: #7a1e16; color: #fff6e8; font-weight: bold;
+    box-shadow: inset 0 0 0 2px rgba(255,240,224,0.55); }
+  .btn.hot .k { background: #fff0e0; color: #7a1e16; }
   .btn .k { display: inline-block; min-width: 18px; padding: 0 4px; margin-right: 6px; background: #3a2a1a; color: #ffe8b0; border-radius: 4px; font-size: 14px; text-align: center; }
   .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 6px; border-bottom: 1px dashed rgba(138,106,58,0.35); }
   .row:hover { background: rgba(255,255,255,0.4); }
@@ -33,12 +43,14 @@
   .tabs .btn.on { background-color: #7a321a; background-image: none; color: #fff2d0; }
   .bar { height: 12px; background: rgba(0,0,0,0.15); border-radius: 6px; overflow: hidden; border: 1px solid rgba(0,0,0,0.25); }
   .bar > i { display: block; height: 100%; }
-  #skills { position: absolute; left: 0; top: 646px; width: 1280px; height: 74px; padding: 6px 10px; display: flex; gap: 6px; align-items: stretch;
-    background: rgba(40,26,20,0.82); border-top: 2px solid #8a6a3a; }
+  #skills { position: absolute; left: 0; top: 646px; width: 1280px; height: 74px; padding: 7px 10px 6px; display: flex; gap: 6px; align-items: stretch;
+    background-color: #e9d9b4; background-image: linear-gradient(#f3e6c6, #dcc79c); border-top: 3px double #7a5a32; box-shadow: 0 -4px 12px rgba(30,16,8,0.35); }
+  #skills::before { content: ''; position: absolute; left: 0; right: 0; top: -9px; height: 6px; background: repeating-linear-gradient(90deg, #7a5a32 0 14px, transparent 14px 20px); opacity: 0.6; }
+  #skills .btn { border-radius: 5px; outline: 1px solid rgba(200,168,104,0.8); outline-offset: -4px; }
   #skills .btn { margin: 0; padding: 5px 7px; font-size: 15px; }
   #skills .btn.sk { width: 176px; text-align: left; }
   #skills .btn small { display: block; font-size: 14px; color: #5a4a40; white-space: nowrap; overflow: hidden; }
-  #skills .btn.sk > span:not(.k) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; max-width: 118px; vertical-align: bottom; }
+  #skills .btn.sk > span:not(.k) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; max-width: 104px; vertical-align: bottom; }
   #skills .btn.atk { width: 140px; text-align: center; font-size: 19px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   #skills .btn.atk .k { margin: 0 0 3px; }
   #skills .btn.sm { width: 92px; text-align: center; font-size: 14px; }
@@ -167,6 +179,9 @@ const layerNeed = st => tune.tuviNeed * Math.pow(tune.tuviGrowth, stageOf(st));
 const regionScale = r => Math.pow(g(), r * 9);
 const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'tr' : n >= 1e4 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + 'k' : String(Math.round(n));
 const pct = x => Math.round(x * 100) + '%';
+const elFx = el => (ELEMENTS[el] ? ELEMENTS[el].glow || ELEMENTS[el].color : '#ffffff'); // effects, text on dark
+const elInk = el => (ELEMENTS[el] ? ELEMENTS[el].ink : '#6a5a4a');                          // text on parchment
+const RARITY_INK = ['#5a5040', '#2f7a3a', '#1f5aa8', '#6a3ab8', '#9a6a00'];                 // rarity names on parchment
 const realmName = st => `${REALMS[st.realm]} tầng ${LAYER_NAMES[st.layer - 1]}`;
 
 let scene, state, ui, battle, fx, toastMsg, toastT;
@@ -389,9 +404,10 @@ function strike(e, mult, el, o = {}, delay = 0) {
   if (e.shield > 0) { const a = Math.min(e.shield, dmg); e.shield -= a; dmg -= a; if (a > 0) popNum(e.x, e.y - 170 * e.scale, `Khiên −${fmt(a)}`, '#9fdcff', false, delay); }
   dmg = Math.max(1, Math.round(dmg));
   e.hp -= dmg; e.flash = 0.18 + delay;
-  const col = crit ? '#ffd84a' : em > 1.1 ? '#ff8a4a' : em < 0.9 ? '#b8b8c8' : '#ffffff';
-  popNum(e.x, e.y - 140 * e.scale, (crit ? 'Bạo ' : '') + fmt(dmg) + (em > 1.1 ? ' Khắc' : em < 0.5 ? ' Miễn' : em < 0.9 ? ' Kháng' : ''), col, crit, delay);
-  addFx('slash', { x: e.x, y: e.y - 70 * e.scale, r: 60 * e.scale, col: ELEMENTS[el] ? ELEMENTS[el].color : '#fff' }, delay);
+  const col = em > 1.1 ? elFx(el) : em < 0.9 ? '#c8c2b4' : crit ? '#fff4e0' : '#fffaf0';
+  const gl = ELEMENTS[el] && ELEMENTS[el].glyph ? ELEMENTS[el].glyph + ' ' : '';
+  popNum(e.x, e.y - 140 * e.scale, gl + (crit ? 'Bạo ' : '') + fmt(dmg) + (em > 1.1 ? ' Khắc ▲' : em < 0.5 ? ' Miễn' : em < 0.9 ? ' Kháng' : ''), col, crit, delay);
+  addFx('slash', { x: e.x, y: e.y - 70 * e.scale, r: 60 * e.scale, col: elFx(el) }, delay);
   crit ? SFX.crit() : SFX.hit();
   const ls = s.lifesteal + (o.lifesteal || 0);
   if (ls > 0) healPlayer(dmg * ls, true);
@@ -459,7 +475,7 @@ function useSkillDef(sk, el, pow) {
     }
   }
   applySelf(sk.self);
-  if (el !== 'none') addFx('burst', { x: main.x, y: main.y - 70 * main.scale, r: 90, col: ELEMENTS[el].color });
+  if (el !== 'none') addFx('burst', { x: main.x, y: main.y - 70 * main.scale, r: 90, col: elFx(el) });
 }
 function playerSkills() {
   const st = state, out = [], s = stats();
@@ -493,7 +509,7 @@ function doAttack(guard = false) {
   else if (B.gauge >= 100) { // the ultimate replaces the attack
     const el = d || s.wEl, nm = d ? OUGI[d] : 'Nhất Kiếm Khai Thiên';
     B.gauge = 0; SFX.ougi();
-    B.log.unshift(`Tuyệt kỹ: ${nm}`); B.ougiBanner = { text: nm, t: 1.3, col: ELEMENTS[el].color };
+    B.log.unshift(`Tuyệt kỹ: ${nm}`); B.ougiBanner = { text: nm, t: 1.3, col: elFx(el) };
     const wide = ['phong', 'thuy', 'bang'].includes(d);
     const list = wide ? aliveEnemies() : [main];
     for (const e of list) strike(e, tune.ougiMult * (wide ? 0.7 : 1) * s.daoPow, el, { trueDmg: d === 'khong', crit: d === 'sat' ? 0.4 : 0 }, 0.25);
@@ -502,7 +518,7 @@ function doAttack(guard = false) {
     if (d === 'loi') for (const e of list) applyEffects(e, { stun: 0.5 }, 0.3);
     if (d === 'bang') for (const e of aliveEnemies()) applyEffects(e, { slow: 1 }, 0.3);
     if (d === 'tho') applySelf({ shield: 0.15 });
-    addFx('burst', { x: main.x, y: main.y - 80 * main.scale, r: 200, col: ELEMENTS[el].color, life: 0.8 }, 0.2);
+    addFx('burst', { x: main.x, y: main.y - 80 * main.scale, r: 200, col: elFx(el), life: 0.8 }, 0.2);
   } else {
     const times = B.buffs.haste ? 2 : 1;
     for (let k = 0; k < times; k++) {
@@ -554,8 +570,8 @@ function playerHit(e, mult, label) {
   dmg = Math.round(Math.max(0, dmg));
   state.hp -= dmg; B.hurt = 0.25;
   B.gauge = Math.min(100, B.gauge + tune.gaugePerHit * s.gaugeMul);
-  popNum(990, 360, (label ? label + ' ' : '') + '−' + fmt(dmg), label ? '#ff5a5a' : '#ffb0a0', !!label);
-  addFx('slash', { x: 980, y: 480, r: 70, col: ELEMENTS[e.el] ? ELEMENTS[e.el].color : '#ff6a6a' });
+  popNum(990, 360, (label ? label + ' ' : '') + '−' + fmt(dmg), label ? '#ff6a58' : '#ff9a88', !!label);
+  addFx('slash', { x: 980, y: 480, r: 70, col: elFx(e.el) });
   SFX.hurt();
   if (s.thorns && dmg > 0) { e.hp -= dmg * s.thorns; if (e.hp <= 0) killEnemy(e); }
   return dmg;
@@ -563,7 +579,7 @@ function playerHit(e, mult, label) {
 function enemyAct(e) {
   const B = battle; if (e.dead || B.phase === 'won' || B.phase === 'lost' || scene !== 'play') return;
   if (e.st.stun) { e.st.stun = 0; popNum(e.x, e.y - 150 * e.scale, 'Choáng', '#e8d8ff'); return; }
-  if (e.mech === 'rotate' && B.turn % 2 === 1) { const els = Object.keys(DAO_BY_ID); e.rotateEl = els[Math.floor(rng() * els.length)]; e.el = e.rotateEl; popNum(e.x, e.y - 210 * e.scale, `Miễn ${ELEMENTS[e.rotateEl].name}`, ELEMENTS[e.rotateEl].color); }
+  if (e.mech === 'rotate' && B.turn % 2 === 1) { const els = Object.keys(DAO_BY_ID); e.rotateEl = els[Math.floor(rng() * els.length)]; e.el = e.rotateEl; popNum(e.x, e.y - 210 * e.scale, `Miễn ${ELEMENTS[e.rotateEl].name}`, elFx(e.rotateEl)); }
   if (e.mech === 'enrage' && !e.enraged && e.hp < e.maxHp * 0.5) { e.enraged = true; popNum(e.x, e.y - 210 * e.scale, 'Cuồng nộ!', '#ff4a4a', true); }
   if (e.mech === 'shield' && B.turn % 3 === 0) { e.shield = e.maxHp * 0.12; popNum(e.x, e.y - 210 * e.scale, 'Thủy thuẫn', '#9fdcff'); }
   if (e.mech === 'summon' && B.turn % 3 === 0 && B.enemies.filter(x => !x.dead).length < 4) {
@@ -574,7 +590,7 @@ function enemyAct(e) {
   if (e.charge >= e.chargeMax) { // the announced big hit
     e.charge = 0;
     const d = playerHit(e, tune.specialMult, 'Tụ lực!');
-    addFx('bolt', { x0: e.x, y0: e.y - 120, x1: 980, y1: 470, col: ELEMENTS[e.el].color, seed: B.turn });
+    addFx('bolt', { x0: e.x, y0: e.y - 120, x1: 980, y1: 470, col: elFx(e.el), seed: B.turn });
     if (e.mech === 'healblock' || e.mech === 'mirror') { B.buffs.healBlock = [2]; popNum(990, 320, 'Phong ấn hồi máu', '#ff6a6a'); }
     if (e.mech === 'burn') B.buffs.burn = [3, d * 0.2];
     if (e.beh === 'drain') e.hp = Math.min(e.maxHp, e.hp + d * 0.5);
@@ -875,7 +891,8 @@ function tryBreak() {
 function btn(act, label, opts = {}) {
   return `<span class="btn live${opts.hot ? ' hot' : ''}${opts.dis ? ' dis' : ''}${opts.cls ? ' ' + opts.cls : ''}" data-act="${act}">${opts.key ? `<span class="k">${opts.key}</span>` : ''}<span>${label}</span></span>`;
 }
-function bar(v, max, col) { return `<div class="bar"><i style="width:${Math.max(0, Math.min(100, v / max * 100))}%;background:${col}"></i></div>`; }
+function bar(v, max, col, crack) { // crack: the wound line, drawn as a notch (art bible §4)
+  return `<div class="bar" style="position:relative"><i style="width:${Math.max(0, Math.min(100, v / max * 100))}%;background:${col}"></i>${crack ? `<b style="position:absolute;left:${crack * 100}%;top:-2px;bottom:-2px;width:2px;background:#3b2a1e"></b>` : ''}</div>`; }
 function renderUI() {
   if (!state) return;
   let h = '';
@@ -893,11 +910,11 @@ function sideBar() {
   return `<div class="panel" style="left:896px;top:12px;width:372px;height:696px">
     <h2>${realmName(st)}</h2>
     <div class="muted">${reg.name} · ${reg.mood}</div>
-    <div style="margin-top:6px">Máu ${fmt(st.hp)} / ${fmt(s.maxHp)}</div>${bar(st.hp, s.maxHp, st.hp < s.maxHp * tune.woundLine ? '#d03030' : '#d05a5a')}
-    <div style="margin-top:4px">Tu vi ${fmt(st.tuvi)} / ${fmt(need)}</div>${bar(st.tuvi, need, '#5aa0e0')}
+    <div style="margin-top:6px">Máu ${fmt(st.hp)} / ${fmt(s.maxHp)}</div>${bar(st.hp, s.maxHp, '#c8463a', tune.woundLine)}
+    <div style="margin-top:4px">Tu vi ${fmt(st.tuvi)} / ${fmt(need)}</div>${bar(st.tuvi, need, 'linear-gradient(90deg,#3a4a8a,#6fa8c8)')}
     <div style="margin-top:6px">Công <b>${fmt(s.atk)}</b> · Thủ <b>${fmt(s.def)}</b> · Bạo ${pct(s.crit)}</div>
-    <div>Đạo: <b style="color:${st.dao ? ELEMENTS[st.dao].color.replace('#f2d27a', '#9a7a10') : '#888'}">${st.dao ? DAO_BY_ID[st.dao].name + ' (ngộ ' + daoLv(st.dao) + ')' : 'chưa ngộ'}</b></div>
-    <div>Vũ khí: <span style="color:${RARITIES[st.weapons[st.wpn].r].color.replace('#d8d2c0', '#5a5040')}">${weaponLabel(st.weapons[st.wpn])}</span></div>
+    <div>Đạo: <b style="color:${st.dao ? elInk(st.dao) : '#6a5a50'}">${st.dao ? ELEMENTS[st.dao].glyph + ' ' : ''}${st.dao ? DAO_BY_ID[st.dao].name + ' (ngộ ' + daoLv(st.dao) + ')' : 'chưa ngộ'}</b></div>
+    <div>Vũ khí: <span style="color:${RARITY_INK[st.weapons[st.wpn].r]}">${weaponLabel(st.weapons[st.wpn])}</span></div>
     <div>Công pháp: ${MANUAL_BY_ID[st.manual].name} tầng ${st.manuals[st.manual].lv}</div>
     <div style="margin-top:6px" class="gold">Linh thạch ${fmt(st.stones)} · Dược liệu ${st.herbs}</div>
     <div>Hồi Xuân Đan ${st.pills.heal} · Tụ Khí Đan ${st.pills.tuvi} · Phá Cảnh Đan ${st.pills.brk}</div>
@@ -949,7 +966,7 @@ function battleBar() {
   sks.forEach((sk, i) => {
     if (!sk) { h += `<span class="btn sk dis live"><span class="k">${i + 1}</span><span>Chưa ngộ Đạo</span><small>tìm cơ duyên</small></span>`; return; }
     const cd = B.cds[i];
-    h += `<span class="btn sk live${cd ? ' dis' : ''}" data-act="skill:${i}" style="border-left:6px solid ${ELEMENTS[sk.el].color}"><span class="k">${i + 1}</span><span>${sk.name}</span><small>${cd ? 'hồi ' + cd + ' lượt' : 'sẵn sàng'} · ${sk.src}</small></span>`;
+    h += `<span class="btn sk live${cd ? ' dis' : ''}" data-act="skill:${i}" style="border-left:6px solid ${ELEMENTS[sk.el].color}"><span class="k">${i + 1}</span><span>${ELEMENTS[sk.el].glyph ? ELEMENTS[sk.el].glyph + ' ' : ''}${sk.name}</span><small>${cd ? 'hồi ' + cd + ' lượt' : 'sẵn sàng'} · ${sk.src}</small></span>`;
   });
   h += btn('attack', B.gauge >= 100 ? 'Tuyệt kỹ!' : 'Tấn công', { key: 'Space', hot: true, cls: 'atk' });
   h += btn('guard', 'Phòng thủ', { key: 'G', cls: 'sm' });
@@ -969,7 +986,7 @@ function panelHTML() {
     const s = stats(), note = ui.note ? `<div class="blue">${ui.note}</div>` : '';
     let rows = RECIPES.map(rc => `<div class="row"><span><b>${rc.name}</b> — ${rc.text()}<br><span class="muted">${rc.herbs()} dược liệu${rc.stones() ? ' + ' + fmt(rc.stones()) + ' linh thạch' : ''} · cần luyện đan cấp ${rc.lv}</span></span>${btn('craft:' + rc.id, 'Luyện', { dis: st.alchemyLv < rc.lv || st.herbs < rc.herbs() || st.stones < rc.stones() })}</div>`).join('');
     const sellable = st.weapons.map((w, i) => ({ w, i })).filter(x => x.i !== st.wpn).sort((a, b) => weaponAtk(a.w) - weaponAtk(b.w)).slice(0, 8);
-    const sells = sellable.map(x => `<div class="row"><span style="color:${RARITIES[x.w.r].color.replace('#d8d2c0', '#5a5040')}">[${RARITIES[x.w.r].name}] ${weaponLabel(x.w)} <span class="muted">công ${fmt(weaponAtk(x.w))}</span></span>${btn('sell:' + x.i, 'Bán ' + fmt(sellPrice(x.w)))}</div>`).join('') || '<div class="muted">Không có vũ khí thừa.</div>';
+    const sells = sellable.map(x => `<div class="row"><span style="color:${RARITY_INK[x.w.r]}">[${RARITIES[x.w.r].name}] ${weaponLabel(x.w)} <span class="muted">công ${fmt(weaponAtk(x.w))}</span></span>${btn('sell:' + x.i, 'Bán ' + fmt(sellPrice(x.w)))}</div>`).join('') || '<div class="muted">Không có vũ khí thừa.</div>';
     return box(`<h2>${REGIONS[st.region].town}</h2>
       <div class="muted">Linh thạch ${fmt(st.stones)} · Dược liệu ${st.herbs} · Luyện đan thuật cấp ${st.alchemyLv} (thành công ${pct(Math.min(0.98, tune.alchemyBase + 0.03 * (st.alchemyLv - 1) + s.alchemy))})</div>${note}
       <div class="scroll" style="flex:1">
@@ -985,7 +1002,7 @@ function panelHTML() {
     const intro = p === 'elder'
       ? '<h2>Lão giả áo xám</h2><div>"Tiểu hữu, ta thấy ngươi căn cốt không tệ. Ba con đường, chọn lấy một — Đạo nào cũng thông tới tiên môn."</div>'
       : `<h2>Đạo Bia — ${REGIONS[st.region].name}</h2><div>Đạo văn trên bia khẽ phát sáng. Ngươi có thể lĩnh ngộ một Đạo.</div>`;
-    const list = opts.length ? opts.map((id, i) => { const d = DAO_BY_ID[id]; return `<div class="row"><span><b style="color:${ELEMENTS[id].color.replace('#f2d27a', '#9a7a10').replace('#bfeaff', '#3a8ab0').replace('#7fe3cf', '#1a8a7a')}">${d.name}</b> — ${d.way}<br><span class="muted">Nội tại: ${d.passive}. Kỹ năng: ${d.skills.map(x => x.name).join(', ')}.</span></span>${btn('dao:' + id, 'Ngộ', { key: String(i + 1) })}</div>`; }).join('')
+    const list = opts.length ? opts.map((id, i) => { const d = DAO_BY_ID[id]; return `<div class="row"><span><b style="color:${elInk(id)}">${ELEMENTS[id].glyph} ${d.name}</b> — ${d.way}<br><span class="muted">Nội tại: ${d.passive}. Kỹ năng: ${d.skills.map(x => x.name).join(', ')}.</span></span>${btn('dao:' + id, 'Ngộ', { key: String(i + 1) })}</div>`; }).join('')
       : `<div>Ngươi đã ngộ đủ mười Đạo. Đạo văn hóa thành ngộ tính.</div>${btn('dao:none', 'Lĩnh ngộ', { key: '1' })}`;
     return box(`${intro}<div class="scroll" style="flex:1;margin-top:8px">${list}</div>${p === 'stele' ? close : ''}`, 760, 420);
   }
@@ -1042,7 +1059,7 @@ function charPanel(box, close) {
     const list = st.weapons.map((w, i) => ({ w, i })).sort((a, b) => weaponAtk(b.w) - weaponAtk(a.w));
     body = `<div class="muted">Mỗi trường phái 36 pháp bảo (9 phẩm chất liệu × 3 Đạo + Vô Cực), 5 độ hiếm. Hợp Đạo: công +${pct(tune.affinityBonus)}; Vô Cực: +${pct(tune.universalBonus)} cho mọi Đạo.</div>` +
       list.map(({ w, i }) => { const b = weaponOf(w), match = b.dao === 'all' ? 'Vô Cực' : DAO_BY_ID[b.dao].name; const good = b.dao === 'all' || b.dao === st.dao;
-        return `<div class="row"><span><span style="color:${RARITIES[w.r].color.replace('#d8d2c0', '#5a5040')}">[${RARITIES[w.r].name}] ${weaponLabel(w)}</span> <span class="muted">· ${SCHOOL_BY_ID[b.school].name} · công ${fmt(weaponAtk(w))} · <span class="${good ? 'green' : ''}">${match}</span> · kỹ năng ${SCHOOL_BY_ID[b.school].skill.name}</span></span>
+        return `<div class="row"><span><span style="color:${RARITY_INK[w.r]}">[${RARITIES[w.r].name}] ${weaponLabel(w)}</span> <span class="muted">· ${SCHOOL_BY_ID[b.school].name} · công ${fmt(weaponAtk(w))} · <span class="${good ? 'green' : ''}">${match}</span> · kỹ năng ${SCHOOL_BY_ID[b.school].skill.name}</span></span>
         <span>${btn('equipw:' + i, i === st.wpn ? 'Đang dùng' : 'Trang bị', { hot: i === st.wpn, dis: i === st.wpn })}${btn('upw:' + i, w.plus >= tune.wpnPlusMax ? 'Tối đa' : 'Luyện +1 · ' + fmt(wpnUpCost(w)), { dis: w.plus >= tune.wpnPlusMax || st.stones < wpnUpCost(w) })}</span></div>`; }).join('');
   } else if (tab === 'cp') {
     body = Object.keys(st.manuals).map(id => { const m = MANUAL_BY_ID[id], k = st.manuals[id], c = manUpCost(id);
@@ -1128,7 +1145,8 @@ const scenes = {
     draw() {
       ART.background(REGIONS[0], state.t || 0, W, H);
       ctx.fillStyle = 'rgba(250,244,226,0.55)'; ctx.fillRect(0, 0, W, H);
-      ART.cultivator(W / 2 + 330, 560, 1.6, { robe: '#f4f0e8', trim: '#4a8ad8', school: 'kiem', ring: 0.7, aura: '#ffd25a' }, state.t || 0);
+      ART.paper(W, H, 1);
+      ART.cultivator(W / 2 + 330, 560, 1.9, { robe: '#f4f0e8', trim: '#4a8ad8', school: 'kiem', ring: 0.7, aura: '#ffd25a' }, state.t || 0);
       outlined(TITLE, W / 2 - 120, 150, 84, '#ffe8a8');
       text('Từ Luyện Khí tới phi thăng — vạn Đạo, một đường của riêng ngươi', W / 2 - 120, 220, 22, '#3a2414');
       CONTROLS.forEach((c, i) => text(c, W / 2 - 120, 320 + i * 36, 20, '#2a2030'));
@@ -1169,7 +1187,7 @@ const scenes = {
     draw() {
       ART.background(REGIONS[7], state.t || 0, W, H);
       ctx.fillStyle = 'rgba(255,248,220,0.5)'; ctx.fillRect(0, 0, W, H);
-      ART.cultivator(W / 2, 600, 1.6, { robe: '#fffaf0', trim: '#ffd25a', school: state.weapons ? weaponOf(state.weapons[state.wpn]).school : 'kiem', aura: '#ffd25a', ring: 1 }, state.t || 0);
+      ART.cultivator(W / 2, 600, 1.6, { robe: '#fffaf0', trim: '#ffd25a', school: state.weapons ? weaponOf(state.weapons[state.wpn]).school : 'kiem', aura: '#ffd25a', ring: 1, realm: 9 }, state.t || 0);
       outlined('Phi thăng thành Tiên', W / 2, 150, 70, '#ffe08a');
       text(state.gained, W / 2, 220, 22, '#3a2414');
       outlined('Enter: một kiếp tu tiên mới', W / 2, 680, 26, '#ffffff');
@@ -1207,6 +1225,7 @@ function drawMap() {
   ART.background(reg, t * 0.3, W, H);
   // parchment wash over the map area
   ctx.fillStyle = 'rgba(248,240,220,0.42)'; ctx.fillRect(0, 0, W, H);
+  ART.paper(W, H, 1);
   const nodes = nodesOf(st.region);
   // roads
   ctx.save(); ctx.setLineDash([8, 8]); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(90,60,30,0.55)';
@@ -1227,7 +1246,7 @@ function drawMap() {
   });
   // the cultivator stands at the selected node
   const n = nodes[ui.sel] || nodes[0];
-  ART.cultivator(n.px + 34, n.py + 8, 0.32, { robe: '#f4f0e8', trim: st.dao ? ELEMENTS[st.dao].color : '#4a8ad8', school: weaponOf(st.weapons[st.wpn]).school }, t);
+  ART.cultivator(n.px + 34, n.py + 8, 0.36, { robe: '#f4f0e8', trim: st.dao ? elFx(st.dao) : '#4a8ad8', school: weaponOf(st.weapons[st.wpn]).school, realm: st.realm }, t);
   if (ui.mode === 'panel' && ui.panel === 'beauty') {
     ctx.fillStyle = 'rgba(30,20,30,0.45)'; ctx.fillRect(0, 0, W, H);
     const cp = COMPANIONS.find(x => x.id === ui.data); ART.portrait(cp, 220, 470, 1.55, t);
@@ -1244,6 +1263,7 @@ function updateBattle(dt) {
   for (const e of B.enemies) if (e.flash > 0) e.flash -= dt * sp;
   if (B.q.length) { B.clock += dt * sp; while (B.q.length && B.clock >= B.q[0].at) { const it = B.q.shift(); it.fn(); if (!battle) return; } if (!B.q.length) renderUI(); }
   if (B.result) {
+    B.resultT = (B.resultT || 0) + dt;
     if (pressed('Enter') || pressed('Space')) act('close-battle');
     else if (pressed('KeyR') && B.result.title === 'Thắng lợi' && B.kind === 'ground') act('again');
     clickAt = null; return;
@@ -1264,6 +1284,7 @@ function drawBattle() {
   const B = battle, st = state, s = stats(), t = st.t, reg = REGIONS[B.region];
   ART.background(reg, t, W, H);
   ctx.fillStyle = 'rgba(20,12,8,0.12)'; ctx.fillRect(0, 560, W, 90);
+  ART.paper(W, H, 0.9);
   // enemies
   B.enemies.forEach((e, i) => {
     if (e.dead) return;
@@ -1288,14 +1309,14 @@ function drawBattle() {
     }
     const tags = [];
     if (e.st.burn) tags.push(['Bỏng', '#ff8a3a']); if (e.st.poison) tags.push(['Độc', '#9aff6a']); if (e.st.defDown) tags.push(['Phá giáp', '#f2d27a']);
-    if (e.st.atkDown) tags.push(['Suy yếu', '#c8c8ff']); if (e.st.stun) tags.push(['Choáng', '#e8d8ff']); if (e.rotateEl) tags.push(['Miễn ' + ELEMENTS[e.rotateEl].name, ELEMENTS[e.rotateEl].color]);
+    if (e.st.atkDown) tags.push(['Suy yếu', '#c8c8ff']); if (e.st.stun) tags.push(['Choáng', '#e8d8ff']); if (e.rotateEl) tags.push(['Miễn ' + ELEMENTS[e.rotateEl].name, elFx(e.rotateEl)]);
     if (e.mech === 'armor' && !(e.st.defDown)) tags.push(['Giáp đá ×4', '#d8c8b8']);
     tags.forEach(([tx, col], k) => outlined(tx, e.x - (tags.length - 1) * 38 + k * 76, top + 42, 14, col, 'center', ''));
   });
   // the cultivator
   const pose = B.hurt > 0 ? 'hit' : B.lock > 0.2 ? 'attack' : B.guard ? 'guard' : 'idle';
   const wb = weaponOf(st.weapons[st.wpn]);
-  ART.cultivator(1020, 612, 1.4, { robe: '#f4f0e8', trim: st.dao ? ELEMENTS[st.dao].color : '#4a8ad8', school: wb.school, wcol: RARITIES[st.weapons[st.wpn].r].color, ring: B.gauge / 100, aura: B.gauge >= 100 ? '#ffd25a' : null, pose }, t);
+  ART.cultivator(1020, 612, 1.55, { robe: '#f4f0e8', realm: st.realm, trim: st.dao ? elFx(st.dao) : '#4a8ad8', school: wb.school, wcol: RARITIES[st.weapons[st.wpn].r].color, ring: B.gauge / 100, aura: B.gauge >= 100 ? '#ffcf4a' : null, pose }, t);
   if (B.buffs.shield) ART.shieldBubble(1020, 480, 110, t);
   // fx
   for (const f of fx) {
@@ -1305,7 +1326,7 @@ function drawBattle() {
     if (f.k === 'burst') ART.burst(f.x, f.y, f.r, f.col, k);
     if (f.k === 'bolt') { ctx.globalAlpha = 1 - k; ART.bolt(f.x0, f.y0, f.x1, f.y1, f.col, f.seed); ctx.globalAlpha = 1; }
   }
-  if (B.ougiBanner) { ctx.globalAlpha = Math.min(1, B.ougiBanner.t * 2); ctx.fillStyle = 'rgba(20,10,20,0.5)'; ctx.fillRect(0, 250, W, 90); outlined(B.ougiBanner.text, W / 2, 295, 52, B.ougiBanner.col); ctx.globalAlpha = 1; }
+  if (B.ougiBanner) ART.brushCut(W, H, B.ougiBanner.col, 1 - B.ougiBanner.t / 1.3, B.ougiBanner.text, FONT);
   // HUD: top bar
   ctx.fillStyle = 'rgba(250,244,226,0.88)'; ctx.fillRect(0, 0, W, 54); ctx.fillStyle = '#8a6a3a'; ctx.fillRect(0, 54, W, 2);
   const title = B.title || (B.kind === 'boss' ? 'Đại chiến ' + reg.boss.name : B.kind === 'elite' ? 'Tinh anh' : B.kind === 'heart' ? 'Đột phá — Trảm Tâm Ma' : B.kind === 'trib' ? `Thiên Kiếp ${B.wave + 1}/${B.waves.length}` : B.kind === 'war' ? `Tông môn chiến ${B.wave + 1}/3` : reg.name);
@@ -1313,10 +1334,11 @@ function drawBattle() {
   text(`Lượt ${B.turn}`, 420, 27, 18, '#3a2414', 'left');
   text(realmName(st), 540, 27, 18, '#3a2414', 'left');
   const hpw = 300; ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(760, 14, hpw, 14);
-  ctx.fillStyle = st.hp < s.maxHp * tune.woundLine ? '#c02020' : '#d85a5a'; ctx.fillRect(760, 14, hpw * Math.max(0, st.hp / s.maxHp), 14);
+  ctx.fillStyle = '#5a4636'; ctx.fillRect(760, 14, hpw, 14);
+  ctx.fillStyle = '#c8463a'; ctx.fillRect(760, 14, hpw * Math.max(0, st.hp / s.maxHp), 14);
   if (B.canEscape) { ctx.fillStyle = '#2a1a10'; ctx.fillRect(760 + hpw * tune.woundLine - 1, 10, 2, 22); }
   text(`Máu ${fmt(st.hp)}/${fmt(s.maxHp)}`, 760, 42, 14, '#3a2414', 'left');
-  ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(1080, 14, 180, 14); ctx.fillStyle = B.gauge >= 100 ? '#ffb020' : '#e8c050'; ctx.fillRect(1080, 14, 180 * B.gauge / 100, 14);
+  ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(1080, 14, 180, 14); ctx.fillStyle = B.gauge >= 100 ? '#ffcf4a' : (st.dao ? elFx(st.dao) : '#e8c050'); ctx.fillRect(1080, 14, 180 * B.gauge / 100, 14);
   text(`Tuyệt kỹ ${Math.floor(B.gauge)}%`, 1080, 42, 14, '#3a2414', 'left');
   const buffs = [];
   for (const [k, l] of [['atkUp', 'Công↑'], ['defUp', 'Thủ↑'], ['cut', 'Giảm thương'], ['haste', 'Thần tốc'], ['regen', 'Hồi phục'], ['poison', 'Trúng độc'], ['burn', 'Bị bỏng'], ['healBlock', 'Phong ấn hồi máu']]) if (B.buffs[k]) buffs.push(l + ' ' + B.buffs[k][0]);
@@ -1327,7 +1349,8 @@ function drawBattle() {
   B.log.slice(0, 3).forEach((l, i) => outlined(l, 20, 80 + i * 22, 16, i ? '#e8dcc8' : '#fffaf0', 'left', 'bold'));
   if (B.phase === 'player' && !B.result && !B.q.length) outlined(B.auto ? 'Tự đánh...' : 'Lượt của ngươi', W / 2, 80, 20, '#ffe8a8');
   if (!B.canEscape) outlined('Trọng thương — không thể rút lui!', W / 2, 108, 18, '#ff6a6a');
-  if (B.result) { ctx.fillStyle = 'rgba(20,12,24,0.45)'; ctx.fillRect(0, 0, W, H); }
+  if (B.result) { ctx.fillStyle = 'rgba(20,12,24,0.45)'; ctx.fillRect(0, 0, W, H);
+    if (B.result.title !== 'Thất bại') ART.seal(1010, 170, 120, B.kind === 'trib' ? 'Tiên' : 'Thắng', FONT, (B.resultT || 0) * 3); }
 }
 
 // ---- Loop: fixed step, frame time clamped ---------------------------------------------

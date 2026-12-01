@@ -8,7 +8,7 @@
 const ART = (() => {
   let c; // the 2D context, set by ART.use(ctx)
   const TAU = Math.PI * 2;
-  const INK = 'rgba(30,26,40,0.85)';
+  const INK = 'rgba(59,42,30,0.88)'; // sepia ink, never black (art bible §1)
 
   function hash(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function shade(hex, k) { // k<0 darker, k>0 lighter
@@ -114,59 +114,81 @@ const ART = (() => {
     c.restore();
   }
 
-  // ---- The cultivator: robed, hair in a topknot, facing left; holds the weapon's school -------
+  // The cultivator: chibi ~2.5 heads tall (art bible §3, §5), layered Hán-style robes, a long
+  // S-shaped silk ribbon behind, facing left. o.realm (0..9) grows the costume: jade belt, golden
+  // core, nascent soul, cloud cloak, translucent hem, double ribbon, jade crown, thunder scar, gold.
   function cultivator(x, y, s, o, t) {
-    // o: { robe, trim, school, aura (color), dark (heart demon), pose ('idle'|'attack'|'hit'|'guard'), ring (0..1) }
+    // o: { robe, trim, school, wcol, aura, dark, pose ('idle'|'attack'|'hit'|'guard'), ring (0..1), realm }
     c.save(); c.translate(x, y); c.scale(s, s);
-    const bob = Math.sin(t * 2) * 2, pose = o.pose || 'idle';
-    const lean = pose === 'attack' ? -10 : pose === 'hit' ? 8 : 0;
-    // law ring under the feet (the ultimate gauge)
-    lawRing(0, 8, 70, o.ring || 0, o.aura || '#ffd25a', t);
-    if (o.aura) { ell(0, -70, 60, 95); c.fillStyle = alpha(o.aura.startsWith('#') ? o.aura : '#ffffff', 0.12); c.fill(); }
+    const bob = Math.sin(t * 2) * 2, pose = o.pose || 'idle', R = o.realm || 0;
+    const lean = pose === 'attack' ? -9 : pose === 'hit' ? 8 : 0;
+    lawRing(0, 8, 64, o.ring || 0, o.aura || '#ffcf4a', t);
+    if (o.aura) { ell(0, -70, 62, 92); c.fillStyle = alpha(o.aura.startsWith('#') ? o.aura : '#ffffff', 0.14); c.fill(); }
+    if (R >= 9) { ell(0, -70, 80, 110); c.fillStyle = 'rgba(255,214,90,0.22)'; c.fill(); }
     c.translate(lean, bob);
-    const robe = o.dark ? '#2a2236' : o.robe, trim = o.dark ? '#a02040' : o.trim, skin = o.dark ? '#8a7a9a' : '#f6dcc6';
-    // back hair ribbon
-    line(8, -128, 30, -100 + Math.sin(t * 3) * 4, 4, trim);
-    // legs / robe skirt
-    poly([-26, -60, 26, -60, 36, 4, -38, 4]); fillStroke(grad(0, -60, 0, 4, robe, shade(robe.startsWith('#') ? robe : '#888888', -0.25)), 2.2);
-    line(-30, -2, 32, -2, 4, trim);
-    // boots
-    ell(-14, 4, 12, 5); fillStroke('#2a2030', 1.5); ell(14, 4, 12, 5); fillStroke('#2a2030', 1.5);
-    // torso
-    poly([-22, -112, 22, -112, 28, -58, -28, -58]); fillStroke(robe, 2.2);
-    // collar cross
-    line(-12, -112, 8, -84, 3, trim); line(12, -112, -6, -84, 3, trim);
-    // sash
-    c.fillStyle = trim; c.fillRect(-27, -70, 54, 8);
-    // back arm
-    const armA = pose === 'attack' ? -1.3 : pose === 'guard' ? -0.6 : -0.3;
-    c.save(); c.translate(-16, -104); c.rotate(armA);
-    poly([-6, 0, 6, 0, 8, 46, -8, 46]); fillStroke(shade(robe.startsWith('#') ? robe : '#888888', -0.1), 2);
-    ell(0, 50, 6, 6); fillStroke(skin, 1.2);
-    c.translate(0, 50); weapon(o.school, o.wcol || '#c8d0e0', t, pose);
+    const robe = o.dark ? '#2a2236' : o.robe, trim = o.dark ? '#a02040' : o.trim, skin = o.dark ? '#8a7a9a' : '#f8e2d0';
+    const robeHex = robe.startsWith('#') ? robe : '#888888';
+    const hairCol = o.dark ? '#0a0a12' : '#2a1c1a';
+    // long S ribbon(s) behind (player trait), two from Hợp Thể on
+    for (let k = 0; k < (R >= 6 ? 2 : 1); k++) {
+      const off = k * 10, w = Math.sin(t * 2.2 + k) * 8;
+      c.beginPath(); c.moveTo(14, -78 + off);
+      c.bezierCurveTo(60 + w, -96 + off, 30 - w, -40 + off, 74 + w, -20 + off);
+      c.lineWidth = 7 - k * 2; c.strokeStyle = alpha(trim.startsWith('#') ? trim : '#4aa8e8', 0.85); c.lineCap = 'round'; c.stroke();
+    }
+    // cloud cloak from Hóa Thần: an outer layer behind the body
+    if (R >= 4) { c.beginPath(); c.moveTo(-26, -82); c.quadraticCurveTo(-44, -30, -40, 2); c.lineTo(40, 2); c.quadraticCurveTo(44, -30, 26, -82); c.closePath();
+      fillStroke(grad(0, -82, 0, 2, shade(robeHex, -0.05), shade(robeHex, -0.25)), 1.6);
+      for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(-24 + i * 24, -14, 7, Math.PI, 0); c.lineWidth = 1.4; c.strokeStyle = alpha(trim.startsWith('#') ? trim : '#4aa8e8', 0.7); c.stroke(); } }
+    // skirt (translucent hem from Luyện Hư)
+    c.save(); if (R >= 5) c.globalAlpha = 0.85;
+    poly([-20, -46, 20, -46, 32, 2, -32, 2]); fillStroke(grad(0, -46, 0, 2, robeHex, shade(robeHex, -0.22)), 1.6);
     c.restore();
-    // hair behind the head: long back hair falling to the shoulders
-    const hairCol = o.dark ? '#0a0a12' : '#1e1620';
-    c.beginPath(); c.moveTo(-18, -140); c.quadraticCurveTo(-24, -110, -14, -96); c.lineTo(20, -96); c.quadraticCurveTo(26, -112, 18, -140); c.closePath(); fillStroke(hairCol, 1.5);
-    // head
-    ell(0, -130, 16, 18); fillStroke(skin, 2);
-    // topknot with a gold pin
-    ell(2, -156, 8, 7); fillStroke(hairCol, 1.5);
-    line(-8, -156, 12, -158, 2.2, '#d8b050');
-    // bangs: only the crown and a fringe above the brows
-    c.beginPath(); c.moveTo(-17, -134); c.quadraticCurveTo(-18, -150, 0, -150); c.quadraticCurveTo(18, -150, 17, -134);
-    c.quadraticCurveTo(10, -142, 4, -137); c.quadraticCurveTo(-2, -144, -8, -137); c.quadraticCurveTo(-13, -141, -17, -134); c.closePath(); fillStroke(o.dark ? '#0a0a12' : '#2a1e2a', 1.2);
-    // face looking left: brows, eyes with a highlight, mouth
-    if (o.dark) { line(-12, -127, -3, -125, 2.5, '#ff2a4a'); line(4, -125, 10, -127, 2.5, '#ff2a4a'); }
+    line(-30, -2, 30, -2, 3.5, trim);
+    ell(-11, 3, 10, 4.5); fillStroke('#3b2a1e', 1.2); ell(11, 3, 10, 4.5); fillStroke('#3b2a1e', 1.2);
+    // torso, crossed collar, sash
+    poly([-17, -84, 17, -84, 21, -44, -21, -44]); fillStroke(grad(0, -84, 0, -44, shade(robeHex, 0.08), robeHex), 1.6);
+    line(-10, -84, 6, -60, 3, trim); line(10, -84, -5, -60, 3, trim);
+    c.fillStyle = trim; c.fillRect(-21, -54, 42, 7);
+    if (R >= 1) { ell(0, -50, 5, 5); fillStroke('#7fd18b', 1.2); line(0, -45, 0, -36, 1.5, '#5a8a5a'); }
+    if (R >= 2) { ell(-4, -70, 4, 4); c.fillStyle = '#ffcf4a'; c.fill(); ell(-4, -70, 9, 9); c.fillStyle = 'rgba(255,207,74,0.3)'; c.fill(); }
+    if (R >= 8) { c.lineWidth = 2; c.strokeStyle = '#b48cff'; c.beginPath(); c.moveTo(12, -80); c.lineTo(4, -66); c.lineTo(12, -64); c.lineTo(2, -48); c.stroke(); }
+    // back arm with the weapon
+    const armA = pose === 'attack' ? -1.3 : pose === 'guard' ? -0.6 : -0.3;
+    c.save(); c.translate(-13, -78); c.rotate(armA);
+    poly([-5, 0, 5, 0, 6, 34, -6, 34]); fillStroke(shade(robeHex, -0.1), 1.5);
+    ell(0, 37, 5, 5); fillStroke(skin, 1);
+    c.translate(0, 37); weapon(o.school, o.wcol || '#c8d0e0', t, pose);
+    c.restore();
+    // nascent soul from Nguyên Anh: a tiny glowing figure over the shoulder
+    if (R >= 3) { const ny = -150 + Math.sin(t * 3) * 3; ell(30, ny, 6, 6); c.fillStyle = 'rgba(255,240,190,0.9)'; c.fill(); ell(30, ny + 10, 5, 7); c.fill(); ell(30, ny + 4, 13, 16); c.fillStyle = 'rgba(255,230,150,0.25)'; c.fill(); }
+    // back hair
+    c.beginPath(); c.moveTo(-26, -122); c.quadraticCurveTo(-34, -80, -20, -66); c.lineTo(24, -66); c.quadraticCurveTo(34, -84, 26, -122); c.closePath(); fillStroke(hairCol, 1.2);
+    // big chibi head
+    ell(0, -112, 25, 26); fillStroke(grad(0, -138, 0, -86, '#fff4ea', skin), 1.6);
+    // topknot + pin, or a jade crown from Đại Thừa
+    ell(2, -144, 10, 8); fillStroke(hairCol, 1.2);
+    if (R >= 7) { poly([-12, -146, -8, -160, -2, -150, 4, -164, 10, -150, 14, -158, 16, -144]); fillStroke('#9fe0c0', 1.2); }
+    else line(-10, -145, 16, -148, 2.4, '#d8b050');
+    // bangs
+    c.beginPath(); c.moveTo(-26, -112); c.quadraticCurveTo(-28, -142, 0, -142); c.quadraticCurveTo(28, -142, 26, -112);
+    c.quadraticCurveTo(18, -126, 10, -118); c.quadraticCurveTo(4, -130, -4, -119); c.quadraticCurveTo(-12, -130, -18, -118); c.quadraticCurveTo(-22, -124, -26, -112); c.closePath();
+    fillStroke(o.dark ? '#0a0a12' : '#3a2826', 1.1);
+    // face: big anime eyes looking left, brows, blush, mouth
+    if (o.dark) { line(-15, -106, -4, -103, 3, '#ff2a4a'); line(4, -103, 13, -106, 3, '#ff2a4a'); }
     else {
-      line(-12, -133, -4, -134, 1.6, '#2a1a2a'); line(3, -134, 10, -133, 1.6, '#2a1a2a');
-      ell(-8, -127, 2.6, 3.2); c.fillStyle = '#2a1a2a'; c.fill(); ell(6, -127, 2.6, 3.2); c.fill();
-      ell(-8.8, -128.2, 0.9, 0.9); c.fillStyle = '#fff'; c.fill(); ell(5.2, -128.2, 0.9, 0.9); c.fill();
-      line(-4, -117, 1, -117, 1.5, '#a0605a');
+      line(-16, -116, -6, -117, 1.6, '#3b2a1e'); line(4, -117, 13, -116, 1.6, '#3b2a1e');
+      for (const ex of [-11, 8]) {
+        ell(ex, -105, 4.6, 6.2); c.fillStyle = '#ffffff'; c.fill();
+        ell(ex - 0.8, -104.5, 3.6, 5.2); c.fillStyle = grad(0, -110, 0, -99, '#3b2a1e', shade(trim.startsWith('#') ? trim : '#4aa8e8', -0.3)); c.fill();
+        ell(ex - 1.8, -107, 1.4, 1.6); c.fillStyle = '#fff'; c.fill();
+      }
+      ell(-15, -96, 4.5, 2); c.fillStyle = 'rgba(232,120,120,0.35)'; c.fill(); ell(12, -96, 4.5, 2); c.fill();
+      c.beginPath(); c.moveTo(-4, -93); c.quadraticCurveTo(-1, -91, 2, -93); c.lineWidth = 1.4; c.strokeStyle = '#a0504a'; c.stroke();
     }
     // front arm
-    c.save(); c.translate(14, -104); c.rotate(pose === 'attack' ? -0.9 : 0.2);
-    poly([-6, 0, 6, 0, 7, 42, -7, 42]); fillStroke(robe, 2); ell(0, 45, 5.5, 5.5); fillStroke(skin, 1.2);
+    c.save(); c.translate(12, -78); c.rotate(pose === 'attack' ? -0.9 : 0.2);
+    poly([-5, 0, 5, 0, 6, 32, -6, 32]); fillStroke(robeHex, 1.5); ell(0, 35, 4.5, 4.5); fillStroke(skin, 1);
     c.restore();
     c.restore();
   }
@@ -523,11 +545,68 @@ const ART = (() => {
     }
   }
 
+
+  // ---- Paper and brush (art bible §1, §2, §6) ---------------------------------------------------
+  let grain = null;
+  function paper(W, H, strength = 1) { // rice-paper grain + warm watercolour edge, cached once
+    if (!grain) {
+      grain = document.createElement('canvas'); grain.width = W; grain.height = H;
+      const g2 = grain.getContext('2d');
+      for (let i = 0; i < 9000; i++) { const x = hash(i) * W, y = hash(i + 9000) * H, a = 0.05 + hash(i + 18000) * 0.12;
+        g2.fillStyle = `rgba(90,60,30,${a})`; g2.fillRect(x, y, 1 + hash(i + 3) * 1.5, 1 + hash(i + 5) * 1.5); }
+      for (let i = 0; i < 260; i++) { const x = hash(i + 50) * W, y = hash(i + 70) * H, l = 6 + hash(i + 90) * 22, a = hash(i + 110) * 3;
+        g2.strokeStyle = 'rgba(120,90,50,0.10)'; g2.lineWidth = 0.8; g2.beginPath(); g2.moveTo(x, y); g2.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g2.stroke(); }
+      const v = g2.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 0.95);
+      v.addColorStop(0, 'rgba(120,80,40,0)'); v.addColorStop(1, 'rgba(120,80,40,0.28)');
+      g2.fillStyle = v; g2.fillRect(0, 0, W, H);
+    }
+    c.save(); c.globalAlpha = strength; c.drawImage(grain, 0, 0, W, H); c.restore();
+  }
+  // the ultimate's cut-in: one diagonal brush stroke across the screen in the Đạo colour
+  function brushCut(W, H, col, k, name, font) {
+    c.save();
+    const a = Math.min(1, k * 4) * Math.min(1, (1.3 - k) * 3);
+    c.globalAlpha = Math.max(0, a);
+    const y = H * 0.42, sweep = Math.min(1, k * 3);
+    c.translate(W / 2, y); c.rotate(-0.12);
+    c.beginPath(); c.moveTo(-W * 0.7, -34);
+    for (let x = -W * 0.7; x <= -W * 0.7 + W * 1.4 * sweep; x += 40) c.lineTo(x, -40 + Math.sin(x * 0.03) * 8);
+    const xe = -W * 0.7 + W * 1.4 * sweep;
+    c.lineTo(xe + 30, 0); c.lineTo(xe, 42);
+    for (let x = xe; x >= -W * 0.7; x -= 40) c.lineTo(x, 40 + Math.sin(x * 0.05) * 10);
+    c.closePath(); c.fillStyle = 'rgba(30,20,16,0.82)'; c.fill();
+    c.lineWidth = 6; c.strokeStyle = col; c.shadowColor = col; c.shadowBlur = 20; c.stroke();
+    c.shadowBlur = 0;
+    c.font = `bold 54px ${font}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.lineWidth = 6; c.strokeStyle = 'rgba(20,12,10,0.9)'; c.strokeText(name, 0, 2); c.fillStyle = col; c.fillText(name, 0, 2);
+    c.restore();
+  }
+  // a vermilion seal stamp (victory, buttons drawn on canvas)
+  function seal(x, y, size, txt, font, k = 1) {
+    c.save(); c.translate(x, y); c.rotate(-0.08); const s2 = 1 + (1 - Math.min(1, k)) * 0.6; c.scale(s2, s2);
+    c.globalAlpha = Math.min(1, k * 1.5);
+    c.beginPath(); c.roundRect(-size / 2, -size / 2, size, size, size * 0.12); c.fillStyle = '#c8463a'; c.fill();
+    c.lineWidth = 3; c.strokeStyle = '#fff0e0'; c.beginPath(); c.roundRect(-size / 2 + 6, -size / 2 + 6, size - 12, size - 12, size * 0.08); c.stroke();
+    c.font = `bold ${size * 0.42}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff4e6'; c.fillText(txt, 0, 2);
+    c.restore();
+  }
+
   // ---- Map icons: each node kind drawn, never a glyph ------------------------------------------
+  function cloudShape(x, y) { c.beginPath(); c.moveTo(x - 30, y + 14); c.quadraticCurveTo(x - 38, y - 4, x - 20, y - 8); c.quadraticCurveTo(x - 16, y - 28, x + 2, y - 22);
+    c.quadraticCurveTo(x + 18, y - 32, x + 24, y - 12); c.quadraticCurveTo(x + 40, y - 6, x + 30, y + 14); c.closePath(); }
   function icon(kind, x, y, s, col, t, dim) {
     c.save(); c.translate(x, y); c.scale(s, s); if (dim) c.globalAlpha = 0.45;
-    // base disc
-    ell(0, 0, 26, 26); fillStroke(rgrad(0, 0, 26, '#fffaf0', col), 2.2);
+    // base emblem: its shape carries the node's meaning (art bible §3)
+    const base = rgrad(0, 0, 28, '#fffaf0', col);
+    if (kind === 'boss') { const p = []; for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + TAU / 16; p.push(Math.cos(a) * 29, Math.sin(a) * 29); } poly(p); fillStroke(base, 2.2); }
+    else if (kind === 'elite') { const p = []; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU, r = i % 2 ? 24 : 31; p.push(Math.cos(a) * r, Math.sin(a) * r); } poly(p); fillStroke(base, 2); }
+    else if (kind === 'sect' || kind === 'war') { c.beginPath(); c.roundRect(-25, -25, 50, 50, 7); fillStroke(base, 2.2); }
+    else if (kind === 'stele') { c.beginPath(); c.roundRect(-19, -28, 38, 56, 5); fillStroke(base, 2.2); }
+    else if (kind === 'event') { cloudShape(0, 2); fillStroke(base, 2); }
+    else if (kind === 'beauty') { for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; ell(Math.cos(a) * 15, Math.sin(a) * 15, 14, 9, a); fillStroke(alpha('#ffd8e6', 0.95), 1.2); } ell(0, 0, 16, 16); fillStroke(base, 1.6); }
+    else if (kind === 'town') { poly([-30, -4, 0, -26, 30, -4, 24, -4, 24, 24, -24, 24, -24, -4]); fillStroke(base, 2.2); }
+    else if (kind === 'portal') { c.beginPath(); c.moveTo(-24, 26); c.lineTo(-24, -2); c.arc(0, -2, 24, Math.PI, 0); c.lineTo(24, 26); c.closePath(); fillStroke(base, 2.2); }
+    else { ell(0, 0, 27, 27); fillStroke(base, 2.2); }
     switch (kind) {
       case 'ground': line(-12, 12, 12, -12, 4, '#3a3a4a'); line(12, 12, -12, -12, 4, '#3a3a4a'); line(-14, -6, -6, -14, 3, '#d8b050'); line(14, -6, 6, -14, 3, '#d8b050'); break;
       case 'elite': poly([-14, -10, 0, 16, 14, -10, 6, -4, 0, 6, -6, -4]); fillStroke('#f0f0f0', 1.5); ell(-6, -10, 3, 3); c.fillStyle = '#c02020'; c.fill(); ell(6, -10, 3, 3); c.fill(); break;
@@ -574,5 +653,5 @@ const ART = (() => {
     c.restore();
   }
 
-  return { use(ctx) { c = ctx; }, background, cultivator, enemy, portrait, icon, slash, burst, bolt, shieldBubble, lawRing, item, weapon, SHAPES, shade, alpha };
+  return { use(ctx) { c = ctx; }, paper, brushCut, seal, background, cultivator, enemy, portrait, icon, slash, burst, bolt, shieldBubble, lawRing, item, weapon, SHAPES, shade, alpha };
 })();
